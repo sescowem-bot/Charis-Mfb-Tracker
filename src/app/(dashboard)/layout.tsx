@@ -7,7 +7,7 @@ import { useAuth } from "@/components/AuthProvider";
 import {
   LayoutDashboard, Users, TrendingUp, CreditCard, BookOpen,
   Upload, HandCoins, Bell, Zap, BarChart3, ShieldCheck,
-  Settings, LogOut, Building2, ChevronLeft, Menu, X
+  Settings, LogOut, Building2, ChevronLeft, Menu, X, UserPlus
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +23,8 @@ const navItems = [
   { href: "/automation", label: "Automation", icon: Zap },
   { href: "/reports", label: "Reports", icon: BarChart3 },
   { href: "/audit", label: "Audit Log", icon: ShieldCheck },
+  { href: "/officers", label: "Account Officers", icon: Users },
+  { href: "/users", label: "User Management", icon: UserPlus },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 

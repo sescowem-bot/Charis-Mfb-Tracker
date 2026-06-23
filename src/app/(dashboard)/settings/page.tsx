@@ -175,6 +175,95 @@ export default function SettingsPage() {
           </button>
         </div>
       </div>
+
+      {/* SMS Integration */}
+      <div className="bg-card border border-border rounded-xl p-5 shadow-sm space-y-4">
+        <div className="flex items-start gap-3">
+          <div className="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <span className="text-sm">📱</span>
+          </div>
+          <div className="flex-1">
+            <h2 className="font-semibold text-foreground">SMS Integration — Termii</h2>
+            <p className="text-xs text-muted-foreground mt-0.5">Add these to your Vercel environment variables to enable real SMS/WhatsApp delivery</p>
+          </div>
+          <a href="https://termii.com" target="_blank" rel="noreferrer"
+            className="text-xs font-medium text-primary hover:underline flex-shrink-0">Sign up →</a>
+        </div>
+        <div className="bg-muted/40 rounded-lg overflow-hidden border border-border text-xs font-mono">
+          <div className="px-4 py-2 bg-muted/60 text-muted-foreground font-sans font-medium text-xs border-b border-border">
+            Add to Vercel → Project Settings → Environment Variables
+          </div>
+          {[
+            { key: "TERMII_API_KEY", hint: "Your Termii API key from the dashboard" },
+            { key: "TERMII_SENDER_ID", hint: 'e.g. "CHARISMFB" — max 11 chars, register with Termii' },
+          ].map(({ key, hint }) => (
+            <div key={key} className="px-4 py-3 border-b border-border last:border-0">
+              <p className="text-foreground font-bold">{key}</p>
+              <p className="text-muted-foreground mt-0.5 font-sans">{hint}</p>
+            </div>
+          ))}
+        </div>
+        <div className="text-xs text-muted-foreground bg-blue-50 border border-blue-100 rounded-lg px-4 py-3">
+          <p className="font-semibold text-blue-800 mb-1">Pricing (Termii)</p>
+          <p className="text-blue-700">SMS: ~₦5/message · WhatsApp: ~₦8/message · Bulk discounts available · Sender ID registration required for branded SMS</p>
+        </div>
+      </div>
+
+      {/* Email Integration */}
+      <div className="bg-card border border-border rounded-xl p-5 shadow-sm space-y-4">
+        <div className="flex items-start gap-3">
+          <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <span className="text-sm">✉️</span>
+          </div>
+          <div className="flex-1">
+            <h2 className="font-semibold text-foreground">Email Integration — Resend</h2>
+            <p className="text-xs text-muted-foreground mt-0.5">Free up to 3,000 emails/month. Professional HTML emails with your bank branding</p>
+          </div>
+          <a href="https://resend.com" target="_blank" rel="noreferrer"
+            className="text-xs font-medium text-primary hover:underline flex-shrink-0">Sign up →</a>
+        </div>
+        <div className="bg-muted/40 rounded-lg overflow-hidden border border-border text-xs font-mono">
+          <div className="px-4 py-2 bg-muted/60 text-muted-foreground font-sans font-medium text-xs border-b border-border">
+            Add to Vercel → Project Settings → Environment Variables
+          </div>
+          {[
+            { key: "RESEND_API_KEY", hint: "Your Resend API key from resend.com/api-keys" },
+            { key: "RESEND_FROM_EMAIL", hint: 'e.g. "noreply@charisbank.com" — must verify domain in Resend' },
+            { key: "RESEND_FROM_NAME", hint: 'e.g. "Charis Microfinance Bank"' },
+            { key: "BANK_PHONE", hint: "Bank contact phone shown in email footer" },
+            { key: "BANK_EMAIL", hint: "Bank contact email shown in email footer" },
+          ].map(({ key, hint }) => (
+            <div key={key} className="px-4 py-3 border-b border-border last:border-0">
+              <p className="text-foreground font-bold">{key}</p>
+              <p className="text-muted-foreground mt-0.5 font-sans">{hint}</p>
+            </div>
+          ))}
+        </div>
+        <div className="text-xs text-muted-foreground bg-green-50 border border-green-100 rounded-lg px-4 py-3">
+          <p className="font-semibold text-green-800 mb-1">Setup steps for Resend</p>
+          <ol className="text-green-700 space-y-0.5 list-decimal list-inside">
+            <li>Sign up at resend.com</li>
+            <li>Go to Domains → Add your domain (e.g. charisbank.com)</li>
+            <li>Add the DNS records they give you to your domain registrar</li>
+            <li>Wait for verification (usually under 1 hour)</li>
+            <li>Create an API key and add it to Vercel</li>
+          </ol>
+        </div>
+      </div>
+
+      {/* API test */}
+      <div className="bg-card border border-border rounded-xl p-5 shadow-sm">
+        <h2 className="font-semibold text-foreground mb-3">Test Integration</h2>
+        <p className="text-sm text-muted-foreground mb-4">After adding your API keys to Vercel and redeploying, use the Reminders page to send a test reminder to verify delivery.</p>
+        <div className="flex gap-3">
+          <a href="/reminders" className="flex items-center gap-2 px-4 py-2 border border-border rounded-lg text-sm font-medium hover:bg-muted/40 transition-colors">
+            Go to Reminders →
+          </a>
+          <a href="/automation" className="flex items-center gap-2 px-4 py-2 border border-border rounded-lg text-sm font-medium hover:bg-muted/40 transition-colors">
+            Manage Templates →
+          </a>
+        </div>
+      </div>
     </div>
   );
 }
