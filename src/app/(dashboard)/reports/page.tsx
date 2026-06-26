@@ -80,8 +80,9 @@ export default function ReportsPage() {
   return (
     <div className="p-6 space-y-6">
       <PageHeader title="Reports & Analytics" description="Portfolio overview and performance metrics">
-        <button className="flex items-center gap-2 px-4 py-2 border border-border rounded-lg text-sm font-medium hover:bg-muted/40 transition-colors">
-          <FileDown className="w-4 h-4" /> Export PDF
+        <button onClick={() => window.print()}
+          className="flex items-center gap-2 px-4 py-2 border border-border rounded-lg text-sm font-medium hover:bg-muted/40 transition-colors">
+          <FileDown className="w-4 h-4" /> Print / Save PDF
         </button>
       </PageHeader>
 
